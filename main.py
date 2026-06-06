@@ -1,12 +1,15 @@
 import os
 import requests
 
-WEBHOOK_URL = os.environ["https://discord.com/api/webhooks/1512854499306504273/dQ4AgHhwRQmWzg00e0My0rKQHT_LM7SVCa0ryvVKDXTpyF0ms8Nf1k-JzWcYgRtUxBDU"]
+WEBHOOK_URL = os.environ["DISCORD_WEBHOOK"]
+
+# Meme API
 meme = requests.get("https://meme-api.com/gimme/programmerhumor").json()
 
 title = meme["title"]
 image = meme["url"]
 
+# Discord embed payload
 payload = {
     "embeds": [
         {
@@ -18,4 +21,7 @@ payload = {
 
 response = requests.post(WEBHOOK_URL, json=payload)
 
-print(f"Discord status: {response.status_code}")
+if response.status_code in [200, 204]:
+    print("Meme sent successfully")
+else:
+    print("Error:", response.status_code, response.text)
