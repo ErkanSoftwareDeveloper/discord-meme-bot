@@ -1,14 +1,14 @@
 # discord-meme-bot
 A Discord meme bot for servers that are too lazy to post memes every week.
-No server. No hosting. Fully automated.
+No application server is required. GitHub Actions runs the script on a schedule.
 
 ---
 
 ## What is this?
 
-This project automatically sends memes to a Discord channel using a secure webhook system.
+This project sends memes to a Discord channel using a webhook.
 
-Once set up, it runs completely in the background via GitHub Actions.
+Once configured, it runs on a scheduled GitHub Actions workflow.
 
 ---
 
@@ -23,7 +23,7 @@ cd discord-meme-bot
 
 ### 2. Install dependencies
 
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
 ---
 
@@ -60,7 +60,7 @@ Settings → Secrets and variables → Actions → New repository secret
 Add:
 
 Name:
-DISCORD_WEBHOOK_URL
+DISCORD_WEBHOOK
 
 Value:
 Your Discord webhook URL
@@ -74,7 +74,7 @@ IMPORTANT:
 
 ## How it runs
 
-- GitHub Actions runs the bot automatically
+- GitHub Actions runs the bot on Monday, Wednesday, and Friday at 09:00 UTC
 - Python script executes
 - Meme is sent to Discord
 - Process finishes
@@ -88,9 +88,9 @@ You can also run it manually from the GitHub Actions tab.
 The bot runs on schedule using GitHub Actions.
 
 You can:
-- Run it daily or weekly
+- Run it on the configured Monday, Wednesday, and Friday schedule
 - Trigger it manually
-- Let it run automatically in the cloud
+- Run it manually for an on-demand post
 
 No hosting required.
 
@@ -120,7 +120,7 @@ discord-meme-bot/
 
 If something doesn’t work, check:
 
-- Secret name is exactly: DISCORD_WEBHOOK_URL
+- Secret name is exactly: DISCORD_WEBHOOK
 - Workflow file exists in `.github/workflows/`
 - Dependencies installed
 - Webhook URL is valid
@@ -133,7 +133,7 @@ If something doesn’t work, check:
 - No server needed
 - Free automation
 - Reliable scheduling
-- Works 24/7 in the cloud
+- Runs only when triggered or by its scheduled workflow
 
 ---
 
@@ -146,7 +146,7 @@ To set up:
 3. Add webhook to GitHub Secrets
 4. Run Actions
 
-Done. It works automatically.
+Done. Scheduled runs and manual runs can use the same workflow.
 
 ---
 
