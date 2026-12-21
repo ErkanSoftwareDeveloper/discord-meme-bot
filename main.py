@@ -1,27 +1,49 @@
 import os
+import sys
+
 import requests
 
-WEBHOOK_URL = os.environ["DISCORD_WEBHOOK"]
+FEED = "https://meme-api.com/gimme/programmerhumor"
+TIMEOUT_SECONDS = 15
 
-# Meme API
-meme = requests.get("https://meme-api.com/gimme/programmerhumor").json()
 
-title = meme["title"]
-image = meme["url"]
+def fail(message):
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
 
-# Discord embed payload
-payload = {
-    "embeds": [
-        {
-            "title": title,
-            "image": {"url": image}
-        }
-    ]
-}
 
-response = requests.post(WEBHOOK_URL, json=payload)
+def main():
+    webhook = os.getenv("DISCORD_WEBHOOK")
+    if not webhook:
+        fail("Set DISCORD_WEBHOOK before running the bot.")
 
-if response.status_code in [200, 204]:
+    try:
+        feed = requests.get(FEED, timeout=TIMEOUT_SECONDS)
+    except requests.RequestException:
+        fail("Could not reach the Meme API.")
+    if feed.status_code != 200:
+        fail(f"Meme API returned HTTP {feed.status_code}.")
+
+    try:
+        meme = feed.json()
+        title, image = meme["title"], meme["url"]
+    except (ValueError, KeyError, TypeError):
+        fail("Invalid Meme API response.")
+    if not all(isinstance(value, str) and value.strip() for value in (title, image)):
+        fail("Expected a meme title and image URL.")
+
+    payload = {"embeds": [{"title": title, "image": {"url": image}}]}
+    try:
+        response = requests.post(
+            webhook, json=payload, timeout=TIMEOUT_SECONDS, allow_redirects=False
+        )
+    except requests.RequestException:
+        # The exception can contain the webhook URL, including its secret.
+        fail("Could not confirm delivery to Discord.")
+    if response.status_code not in (200, 204):
+        fail(f"Discord returned HTTP {response.status_code}.")
     print("Meme sent successfully")
-else:
-    print("Error:", response.status_code, response.text)
+
+
+if __name__ == "__main__":
+    main()
