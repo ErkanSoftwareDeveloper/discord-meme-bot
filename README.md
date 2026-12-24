@@ -1,7 +1,7 @@
 # Discord Meme Bot
 
 A Python script that posts one programming meme to a Discord channel per run.
-[GitHub Actions](.github/workflows/run.yml) defines a schedule for 09:00 UTC on Mondays, Wednesdays and Fridays. Check the workflow status in **Actions** to see whether it is enabled.
+[GitHub Actions](.github/workflows/run.yml) defines a schedule for 09:00 UTC on Mondays, Wednesdays and Fridays. GitHub disables scheduled workflows in public repositories after 60 days without repository activity, and this schedule is currently off for that reason. Re-enable it under **Actions** to resume posting.
 
 ## Set up the bot
 
